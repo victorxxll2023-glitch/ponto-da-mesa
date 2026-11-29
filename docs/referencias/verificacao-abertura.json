@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "durationMs": 3009.9000000003725,
+  "partialStrokeOffsets": [
+    0.915258,
+    0.996121,
+    1,
+    1,
+    1
+  ],
+  "overlap": {
+    "nameOpacity": 0.144803,
+    "lastStrokeOffset": 0.853393
+  },
+  "headerLanding": [
+    {
+      "left": 0,
+      "top": 0,
+      "width": 0,
+      "height": 0
+    },
+    {
+      "left": 0,
+      "top": 0,
+      "width": 0,
+      "height": 0
+    }
+  ],
+  "noSkipButton": true,
+  "autoClose": true,
+  "mobile": {
+    "left": 28.15625,
+    "right": 291.84375,
+    "width": 320
+  },
+  "mobileHeaderLanding": [
+    {
+      "left": 0,
+      "top": 0,
+      "width": 0,
+      "height": 0
+    },
+    {
+      "left": 0,
+      "top": 0,
+      "width": 0,
+      "height": 0
+    }
+  ],
+  "reducedMotion": true,
+  "cartAfterIntro": true,
+  "errors": []
+}

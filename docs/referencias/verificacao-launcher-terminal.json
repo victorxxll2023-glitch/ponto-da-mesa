@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "launcher": "executar-terminal.cmd",
+  "defaultTerminalDatabase": true,
+  "webStillRunning": true,
+  "menuAndExit": true
+}

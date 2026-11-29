@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "autoplay": true,
+  "hoverPause": true,
+  "pauseButtonRemoved": true,
+  "arrowsAtImageSides": true,
+  "translucentArrows": true,
+  "allProducts": 9,
+  "wraparound": true,
+  "keyboard": true,
+  "reducedMotion": true,
+  "widths": [
+    320,
+    390,
+    768,
+    1360
+  ],
+  "cartTotal": 28.9,
+  "errors": []
+}

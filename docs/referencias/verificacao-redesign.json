@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "normal": {
+    "title": "letter-arrival",
+    "photo": "photo-arrival",
+    "skip": -24,
+    "fonts": true,
+    "broken": []
+  },
+  "reduced": [
+    "none",
+    "none"
+  ],
+  "widths": [
+    {
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "width": 360,
+      "scroll": 360
+    },
+    {
+      "width": 390,
+      "scroll": 390
+    },
+    {
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "width": 1024,
+      "scroll": 1024
+    },
+    {
+      "width": 1360,
+      "scroll": 1360
+    }
+  ],
+  "errors": []
+}

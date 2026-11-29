@@ -1,0 +1,19 @@
+# Verificação do novo frontend
+
+O fluxo de cardápio, filtros, adicionar, alterar quantidades, remover e confirmar passou no Microsoft Edge automatizado. Foram testados total de R$ 66,80, confirmação com os valores do Java, novo pedido e recuperação de erro de rede sem perder o carrinho. A verificação final de fontes, imagens, teclado, animação reduzida, seis larguras e atalho mobile passou após a correção do grid.
+
+Uma revisão independente identificou que a largura intrínseca dos filtros impedia o menu de encolher em telas de 320 e 360 pixels. A correção usa min-width:0 nos filhos e minmax(0,1fr) no grid mobile. O teste de regressão verifica agora 320, 360, 390, 768, 1024 e 1360 pixels.
+
+O detector de design operou em modo degradado por falta de módulos de parsing. Seu aviso sobre borda arredondada foi inspecionado: aponta para o sublinhado de 3 pixels do filtro ativo, um botão sem arredondamento, e não corresponde a um cartão. A inspeção de layout e movimento foi feita no navegador; o detector não foi usado como prova suficiente de qualidade.
+
+As medições finais de fontes, imagens, movimento reduzido, teclado e larguras estão em referencias/verificacao-redesign.json. As screenshots em imagens foram atualizadas para a identidade vermelha. A verificação não estabelece conformidade WCAG completa nem ausência universal de defeitos.
+
+Após receber as nove imagens do usuário, foram verificados a decodificação no navegador, a associação entre imagem e código, o destaque do item 101 e a ausência de overflow em 320, 390, 768 e 1360 pixels. O fluxo de pedido, confirmação, filtros e recuperação de erros passou novamente. Os resultados das imagens estão em referencias/verificacao-imagens.json. A conversão sem perdas reduziu os arquivos de 21,7 para 13,3 MB, preservando os pixels.
+
+A animação de adicionar à sacola foi conferida no desktop e celular: o ponto final do voo coincide com o indicador do pedido, o contador muda imediatamente, seis cliques rápidos preservam a quantidade e mantêm no máximo cinco cópias simultâneas, e todas as cópias são removidas após o efeito. Movimento reduzido e adição por teclado não criam imagens voadoras. A confirmação de um pedido de R$ 28,90 no celular passou. Nenhum erro de JavaScript foi observado nesses cenários. Evidência em referencias/verificacao-sacola.json.
+
+A vitrine animada foi validada com os nove produtos e respectivos preços da API: passagem automática, pausa, avanço e retorno, volta do último ao primeiro, navegação por teclado e navegação manual sem movimento sob a preferência de movimento reduzido. Em 320, 390, 768 e 1360 pixels não houve rolagem horizontal nem corte do nome/preço. O carrinho continuou calculando o item de R$ 28,90 corretamente. Os nove arquivos de destaque possuem transparência real e foram inspecionados visualmente sobre o fundo do site. Evidências em referencias/verificacao-vitrine.json e referencias/recortes-vitrine.json.
+
+A abertura da logo foi conferida no navegador: traços progressivos, revelação do nome, encerramento automático medido em 3012 ms e ausência de botão de pular. A composição coube em tela de 320 px; movimento reduzido dispensou a sequência; o carrinho funcionou após a abertura. A vitrine permaneceu no primeiro produto durante a abertura. Evidência em referencias/verificacao-abertura.json e imagens/abertura-construcao.png e imagens/abertura-logo.png.
+
+Na revisão da abertura, os traços e o nome passaram a se sobrepor e a marca se desloca até o cabeçalho no último segundo. O teste mede separadamente o encaixe do símbolo e do nome, com diferença inferior a 1 pixel em relação às posições da marca real, no desktop e em 320 px. A marca real permanece escondida até o encaixe, evitando duplicação. A revelação do fundo começa quando a marca já está próxima do cabeçalho, para reduzir a sobreposição com o título. Permanecem os 3 segundos, fechamento automático, movimento reduzido e ausência de botão de pular.

@@ -1,0 +1,17 @@
+/target/
+/data/
+/.idea/
+/.vscode/
+*.iml
+*.log
+/tmp/
+/.impeccable/
+/restaurante-java/
+/design-audit.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "checks": {
+    "exit": true,
+    "cardapio": true,
+    "registro": true,
+    "total_backend": true,
+    "edicao": true,
+    "remocao": true,
+    "cancelar": true,
+    "vazio": true,
+    "inexistente": true,
+    "quantidade": true,
+    "limite_soma": true,
+    "entrada_textual": true,
+    "opcao_invalida": true,
+    "sair": true
+  }
+}

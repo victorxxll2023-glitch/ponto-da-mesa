@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b93220">
+  <title>Ponto da Mesa · Faça seu pedido</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/barlow-condensed-bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/redesign.css">
+  <script src="/abertura.js" defer></script>
+  <script src="/vitrine.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <dialog id="brand-intro" aria-label="Abertura do Ponto da Mesa">
+    <div class="intro-brand" aria-hidden="true">
+      <svg class="intro-symbol" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path class="intro-draw" style="--draw-delay:0ms" pathLength="1" d="M10 13v16c0 8 12 8 12 0V13M16 13v49"/>
+        <circle class="intro-draw" style="--draw-delay:100ms" pathLength="1" cx="42" cy="37" r="21"/>
+        <path class="intro-draw" style="--draw-delay:350ms" pathLength="1" d="M70 13v49M70 13c-9 7-10 20 0 20"/>
+        <path class="intro-draw" style="--draw-delay:600ms" pathLength="1" d="M32 23a17 17 0 0 1 20 0"/>
+        <path class="intro-draw" style="--draw-delay:700ms" pathLength="1" d="M27 69h31"/>
+      </svg>
+      <div class="intro-name"><span><span>PONTO</span></span><span><span>DA MESA</span></span></div>
+    </div>
+  </dialog>
+  <a class="skip" href="#cardapio">Ir para o cardápio</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Ponto da Mesa, início"><img src="/logo.svg" width="58" height="58" alt=""><span>PONTO<br>DA MESA</span></a>
+    <nav aria-label="Navegação principal"><a href="#cardapio">Cardápio</a><a class="nav-order" href="#pedido">Ver meu pedido <span aria-hidden="true">↗</span></a></nav>
+    <span class="service-label">Peça aqui.<br>Pague no balcão.</span>
+  </header>
+  <main>
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-copy"><h1 id="welcome-title"><span class="text-mask"><span>NA CHAPA.</span></span><span class="text-mask"><span>NA MESA.</span></span></h1><p>Escolha o lanche, junte uma porção<br>e monte seu pedido do seu jeito.</p><a class="hero-link button-pan" href="#cardapio"><span>Escolher meu pedido</span><span aria-hidden="true">↗</span></a></div>
+      <section class="hero-photo hero-showcase" aria-label="Destaques do cardápio" aria-roledescription="carrossel">
+        <div class="showcase-viewport"><figure class="hero-slide"><div class="hero-media"><img src="/assets/destaques/101.webp" width="1254" height="1254" fetchpriority="high" alt="Burger da casa com carne, queijo derretido e alface"></div><figcaption><span>Burger da casa</span><strong>R$ 28,90</strong></figcaption></figure></div>
+        <div class="showcase-controls" hidden><span class="showcase-counter" aria-hidden="true">1 / 9</span><div class="showcase-buttons"><button id="showcase-prev" aria-label="Ver produto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button id="showcase-next" aria-label="Ver próximo produto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div></div>
+        <p class="showcase-note">Imagens ilustrativas</p><p class="visually-hidden" id="showcase-status" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+    <div class="workspace">
+      <section class="menu" id="cardapio" aria-labelledby="menu-title">
+        <div class="section-heading"><div><h2 id="menu-title">Nosso cardápio</h2></div><span class="menu-count" id="menu-count"></span></div>
+        <div class="filters" role="group" aria-label="Filtrar cardápio por categoria">
+          <button class="filter active" data-category="Todos" aria-pressed="true">Todos</button>
+          <button class="filter" data-category="Lanches" aria-pressed="false">Lanches</button>
+          <button class="filter" data-category="Porções" aria-pressed="false">Porções</button>
+          <button class="filter" data-category="Bebidas" aria-pressed="false">Bebidas</button>
+          <button class="filter" data-category="Sobremesas" aria-pressed="false">Sobremesas</button>
+        </div>
+        <div id="products" class="products" aria-busy="true"><p class="loading">Preparando o cardápio…</p></div>
+        <p class="menu-note">Preços em reais. Escolha a quantidade no resumo do pedido. Imagens ilustrativas.</p>
+      </section>
+      <aside class="order" id="pedido" aria-labelledby="order-title">
+        <div class="order-heading"><h2 id="order-title">Seu pedido</h2><div class="order-bag"><svg class="bag-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg><span id="item-count" class="count">0</span></div></div>
+        <p class="order-caption">Confira os itens antes de confirmar.</p>
+        <div id="cart"></div>
+        <div class="order-bottom"><div class="total-row"><span>Total do pedido</span><strong id="total">R$ 0,00</strong></div><p class="payment-note">Pagamento no balcão, após a confirmação.</p><button class="checkout" id="checkout" disabled>Confirmar pedido <span aria-hidden="true">↗</span></button><p class="order-error" id="order-error" role="alert"></p></div>
+        <div class="receipt-edge" aria-hidden="true"></div>
+      </aside>
+    </div>
+  </main>
+  <footer><a class="footer-brand" href="#">PONTO DA MESA</a><span>Lanches · Porções · Bebidas · Sobremesas</span><span>Projeto acadêmico · ADS 2026</span></footer>
+  <a class="mobile-cart" href="#pedido"><span><svg class="bag-icon mobile-bag" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>Ver meu pedido</span><strong id="mobile-total">R$ 0,00</strong></a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="confirmation" aria-labelledby="confirmation-title">
+    <div class="success-mark" aria-hidden="true">✓</div><h2 id="confirmation-title">Pedido confirmado!</h2><p id="receipt-number" class="receipt-number"></p><div id="receipt-items" class="receipt-items"></div><div class="total-row receipt-total"><span>Total do pedido</span><strong id="receipt-total"></strong></div><p class="payment-note">Seu pedido foi registrado. Faça o pagamento no balcão.</p><button id="new-order" class="checkout">Fazer novo pedido <span aria-hidden="true">↗</span></button>
+  </dialog>
+</body>
+</html>

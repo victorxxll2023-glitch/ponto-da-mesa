@@ -1,0 +1,322 @@
+SAÍDA DE TESTE AUTOMATIZADO DO MODO TERMINAL
+
+
+PONTO DA MESA - VERSÃO TERMINAL
+Monte seu pedido informando o código e a quantidade.
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: 
+CARDÁPIO
+Código  Produto                     Preço
+101     Burger da casa              R$ 28,90
+102     Frango crocante             R$ 26,50
+103     Burger da horta             R$ 25,90
+201     Batata douradinha           R$ 16,00
+202     Anéis de cebola             R$ 18,00
+301     Limonada da casa            R$ 9,00
+302     Suco de laranja             R$ 10,00
+303     Água mineral                R$ 5,00
+401     Brownie com sorvete         R$ 17,50
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: Código do produto: Burger da casa - R$ 28,90
+Quantidade a adicionar: Item adicionado. Quantidade no pedido: 2
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: Código do produto: Limonada da casa - R$ 9,00
+Quantidade a adicionar: Item adicionado. Quantidade no pedido: 1
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: 
+SEU PEDIDO
+2 x Burger da casa | R$ 28,90 cada | Subtotal: R$ 57,80
+1 x Limonada da casa | R$ 9,00 cada | Subtotal: R$ 9,00
+Total do pedido: R$ 66,80
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: 
+SEU PEDIDO
+2 x Burger da casa | R$ 28,90 cada | Subtotal: R$ 57,80
+1 x Limonada da casa | R$ 9,00 cada | Subtotal: R$ 9,00
+Total do pedido: R$ 66,80
+Confirmar e registrar o pedido? (S/N): Confirmação cancelada. O pedido continua disponível para editar.
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: 
+SEU PEDIDO
+2 x Burger da casa | R$ 28,90 cada | Subtotal: R$ 57,80
+1 x Limonada da casa | R$ 9,00 cada | Subtotal: R$ 9,00
+Total do pedido: R$ 66,80
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: Código do item no pedido: Nova quantidade: Quantidade atualizada.
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: 
+SEU PEDIDO
+1 x Burger da casa | R$ 28,90 cada | Subtotal: R$ 28,90
+1 x Limonada da casa | R$ 9,00 cada | Subtotal: R$ 9,00
+Total do pedido: R$ 37,90
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: Código do item a remover: Item removido.
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: 
+SEU PEDIDO
+1 x Burger da casa | R$ 28,90 cada | Subtotal: R$ 28,90
+Total do pedido: R$ 28,90
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: Código do produto: Limonada da casa - R$ 9,00
+Quantidade a adicionar: Item adicionado. Quantidade no pedido: 1
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: Código do item no pedido: Nova quantidade: Quantidade atualizada.
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: 
+SEU PEDIDO
+2 x Burger da casa | R$ 28,90 cada | Subtotal: R$ 57,80
+1 x Limonada da casa | R$ 9,00 cada | Subtotal: R$ 9,00
+Total do pedido: R$ 66,80
+Confirmar e registrar o pedido? (S/N): 
+PEDIDO CONFIRMADO #1
+2 x Burger da casa - R$ 57,80
+1 x Limonada da casa - R$ 9,00
+Total registrado: R$ 66,80
+Pagamento no balcão. O pedido foi salvo no banco do terminal.
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: O pedido está vazio.
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: Código do produto: Produto não encontrado.
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: Código do produto: Burger da casa - R$ 28,90
+Quantidade a adicionar: A quantidade deve estar entre 1 e 99.
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: Código do produto: Burger da casa - R$ 28,90
+Quantidade a adicionar: A quantidade deve estar entre 1 e 99.
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: Código do produto: Burger da casa - R$ 28,90
+Quantidade a adicionar: A quantidade deve estar entre 1 e 99.
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: Código do produto: Burger da casa - R$ 28,90
+Quantidade a adicionar: Digite um número inteiro válido.
+Quantidade a adicionar: Item adicionado. Quantidade no pedido: 99
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: Código do produto: Burger da casa - R$ 28,90
+Quantidade a adicionar: A quantidade deve estar entre 1 e 99.
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: 
+SEU PEDIDO
+99 x Burger da casa | R$ 28,90 cada | Subtotal: R$ 2.861,10
+Total do pedido: R$ 2.861,10
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: Código do item no pedido: Esse produto não está no pedido.
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: Código do item a remover: Esse produto não está no pedido.
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: Código do item a remover: Item removido.
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: Adicione pelo menos um item antes de confirmar.
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: Digite um número inteiro válido.
+Escolha uma opção: 
+CARDÁPIO
+Código  Produto                     Preço
+101     Burger da casa              R$ 28,90
+102     Frango crocante             R$ 26,50
+103     Burger da horta             R$ 25,90
+201     Batata douradinha           R$ 16,00
+202     Anéis de cebola             R$ 18,00
+301     Limonada da casa            R$ 9,00
+302     Suco de laranja             R$ 10,00
+303     Água mineral                R$ 5,00
+401     Brownie com sorvete         R$ 17,50
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: Opção inválida. Escolha uma opção do menu.
+
+1 - Mostrar cardápio
+2 - Adicionar item
+3 - Alterar quantidade
+4 - Remover item
+5 - Mostrar pedido e total
+6 - Confirmar pedido
+0 - Sair
+Escolha uma opção: Programa encerrado. Itens não confirmados não foram gravados.

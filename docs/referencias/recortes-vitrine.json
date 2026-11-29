@@ -1,0 +1,65 @@
+[
+  {
+    "code": "101",
+    "width": 1254,
+    "height": 1254,
+    "alpha": true,
+    "bytes": 1083682
+  },
+  {
+    "code": "102",
+    "width": 1254,
+    "height": 1254,
+    "alpha": true,
+    "bytes": 1196718
+  },
+  {
+    "code": "103",
+    "width": 1254,
+    "height": 1254,
+    "alpha": true,
+    "bytes": 1374436
+  },
+  {
+    "code": "201",
+    "width": 1448,
+    "height": 1086,
+    "alpha": true,
+    "bytes": 1472102
+  },
+  {
+    "code": "202",
+    "width": 1312,
+    "height": 1199,
+    "alpha": true,
+    "bytes": 1230316
+  },
+  {
+    "code": "301",
+    "width": 1254,
+    "height": 1254,
+    "alpha": true,
+    "bytes": 775472
+  },
+  {
+    "code": "302",
+    "width": 1254,
+    "height": 1254,
+    "alpha": true,
+    "bytes": 982292
+  },
+  {
+    "code": "303",
+    "width": 1199,
+    "height": 1312,
+    "alpha": true,
+    "bytes": 656646
+  },
+  {
+    "code": "401",
+    "width": 1254,
+    "height": 1254,
+    "alpha": true,
+    "bytes": 1115902
+  }
+]

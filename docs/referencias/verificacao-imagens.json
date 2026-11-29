@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "mapping": [
+    {
+      "code": "101",
+      "src": "/assets/produtos/101.webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "code": "102",
+      "src": "/assets/produtos/102.webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "code": "103",
+      "src": "/assets/produtos/103.webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "code": "201",
+      "src": "/assets/produtos/201.webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "code": "202",
+      "src": "/assets/produtos/202.webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "code": "301",
+      "src": "/assets/produtos/301.webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "code": "302",
+      "src": "/assets/produtos/302.webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "code": "303",
+      "src": "/assets/produtos/303.webp",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "code": "401",
+      "src": "/assets/produtos/401.webp",
+      "width": 1254,
+      "height": 1254
+    }
+  ],
+  "widths": [
+    {
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "width": 390,
+      "scroll": 390
+    },
+    {
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "width": 1360,
+      "scroll": 1360
+    }
+  ]
+}

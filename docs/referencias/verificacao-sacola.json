@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "target": "cartPhoto",
+  "productsChecked": [
+    101,
+    102,
+    401
+  ],
+  "desktop": {
+    "x": 1020,
+    "y": 866.0005,
+    "targetX": 1020,
+    "targetY": 866,
+    "hidden": "true",
+    "pointer": "none"
+  },
+  "mobile": {
+    "x": 77,
+    "y": 1720.987548828125,
+    "targetX": 77,
+    "targetY": 1722.984375,
+    "hidden": "true",
+    "pointer": "none"
+  },
+  "mobileTolerancePx": 3,
+  "rapidClicks": 6,
+  "reducedMotion": true,
+  "keyboard": true,
+  "confirmationTotal": 28.9,
+  "errors": []
+}
