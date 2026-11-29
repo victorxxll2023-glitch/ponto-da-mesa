@@ -36,6 +36,12 @@ Não foram identificados erros de JavaScript no fluxo desktop. As imagens de dem
 - A barra de tempo acompanha a troca automática do carrossel. Foram conferidas a troca manual e a pausa ao passar o mouse sobre a imagem.
 - Na tela pequena, a largura do conteúdo e a largura disponível ficaram iguais em 387 pixels, sem rolagem lateral da página. Não apareceram erros de JavaScript no fluxo verificado.
 
+## Animações do cardápio
+
+Foram acrescentados a entrada dos produtos ao rolar a página, a linha deslizante das categorias, os efeitos das fotos ao passar o mouse, a flutuação das fotos em destaque, a resposta dos botões ao clique, o destaque da sacola, a animação do pedido vazio, o brilho do botão de confirmação e os pontos decorativos na confirmação. O botão de envio mostra um indicador enquanto o pedido é registrado. Os efeitos ficam em efeitos.js e redesign.css.
+
+No navegador, foram conferidas trocas rápidas entre Todos, Lanches, Porções e Bebidas, a seleção de produtos após a troca e a confirmação de R$ 66,80. Na tela pequena, os filtros, o botão compacto e a confirmação de uma limonada de R$ 9,00 funcionaram com a página em 387 pixels, sem rolagem lateral. As fotos estavam carregadas e não apareceram erros de JavaScript. Remover o último produto mostrou o pedido vazio e desabilitou a confirmação.
+
 ## Persistência e execução
 
 Um pedido de R$ 66,80 foi criado pela interface. A aplicação foi encerrada e iniciada novamente, e o mesmo pedido foi consultado com o valor preservado no banco H2 em arquivo.

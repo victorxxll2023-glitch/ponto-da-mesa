@@ -161,7 +161,7 @@ function renderProducts() {
   $('#menu-count').textContent = `${filtered.length} opções`;
   const nodes = filtered.map((product, index) => {
     const article = element('article', 'product');
-    article.style.setProperty('--item-delay', `${Math.min(index, 4) * 35}ms`);
+    article.style.setProperty('--item-delay', `${Math.min(index, 4) * 55}ms`);
     const detail = element('div', 'product-detail');
     detail.append(element('span', 'product-code', `Cód. ${product.codigo}`));
     detail.append(element('h3', '', product.nome), element('p', 'description', product.descricao), element('span', 'price', money(product.preco)));
@@ -190,6 +190,7 @@ function renderProducts() {
     return article;
   });
   $('#products').replaceChildren(...(nodes.length ? nodes : [element('p', 'loading', 'Nenhum produto nesta categoria.')]));
+  if (typeof prepareMenuMotion === 'function') prepareMenuMotion(nodes);
 }
 
 function renderCart(focusCode, focusAction, changedCode) {
@@ -199,6 +200,7 @@ function renderCart(focusCode, focusAction, changedCode) {
     .map(row => ({ row, rect: row.getBoundingClientRect() }));
   const oldBottom = $('.order-bottom').getBoundingClientRect().top;
   const oldTotal = $('#total').textContent;
+  const oldUnits = Number($('#item-count').textContent);
   let units = 0;
   // Soma em centavos para evitar imprecisões no resumo apresentado no navegador.
   let totalCents = 0;
@@ -274,8 +276,10 @@ function renderCart(focusCode, focusAction, changedCode) {
   if (!$('#confirmation').open) {
     animateRemoval(removed, oldPositions, oldBottom);
     if (changedCode !== undefined) highlightOrder(changedCode, oldTotal !== $('#total').textContent);
+    if (units !== oldUnits && typeof animateBag === 'function') animateBag();
   }
   $('#checkout').disabled = !cart.size || submitting;
+  $('#checkout').setAttribute('aria-busy', String(submitting));
   $('#checkout').textContent = submitting ? 'Registrando pedido…' : 'Confirmar pedido ↗';
   if (focusCode !== undefined) {
     const target = document.querySelector(`[data-cart-code="${focusCode}"][data-action="${focusAction}"]`);

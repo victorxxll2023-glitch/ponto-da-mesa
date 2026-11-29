@@ -1200,3 +1200,115 @@ html { scrollbar-gutter:stable; }
   .intro-name { font-size:48px; }
   .intro-brand { gap:20px; }
 }
+
+/* Movimentos do cardápio e respostas aos cliques. */
+.filters { position:relative; }
+.filters.has-indicator .filter.active { border-bottom-color:transparent; }
+.filter-indicator {
+  position:absolute;
+  left:0;
+  bottom:0;
+  height:3px;
+  background:var(--red);
+  pointer-events:none;
+  transition:transform 300ms var(--ease),width 300ms var(--ease);
+}
+.product { position:relative; transition:background-color 180ms; }
+.product-image { transition:transform 350ms var(--ease),box-shadow 350ms var(--ease); }
+.product.motion-wait,footer.motion-wait { opacity:0; transform:translateY(16px); animation:none; }
+.product.motion-revealed {
+  animation:menu-reveal 420ms var(--ease) var(--item-delay,0ms) both;
+}
+.product.motion-revealed:focus-within { animation-delay:0ms; }
+footer.motion-revealed { animation:menu-reveal 420ms var(--ease) both; }
+.empty-cart { animation:menu-reveal 400ms var(--ease) both; }
+.empty-symbol { animation:empty-wave 480ms var(--ease) both; }
+.nav-order span { display:inline-block; transition:transform 220ms var(--ease); }
+.nav-order:hover span { transform:translate(3px,-3px); }
+.bag-icon { transform-origin:center; transform-box:fill-box; }
+
+@media(hover:hover) and (pointer:fine) {
+  .product:hover { background-color:#b9322006; }
+  .product:hover .product-image { transform:translateY(-4px) rotate(-2deg) scale(1.035); box-shadow:0 8px 15px #29251f18; }
+  .hero-media:hover img { animation-play-state:paused; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .hero-media img { animation:food-float 5800ms ease-in-out infinite; }
+}
+
+.checkout { position:relative; overflow:hidden; isolation:isolate; }
+.checkout::before {
+  content:'';
+  position:absolute;
+  inset:-50% -80%;
+  pointer-events:none;
+  background:linear-gradient(105deg,transparent 40%,#ffffff30 50%,transparent 60%);
+  transform:translateX(-55%);
+  opacity:0;
+}
+.checkout:hover:not(:disabled)::before { animation:button-sheen 650ms ease-out; }
+.checkout[aria-busy="true"]::after {
+  content:'';
+  width:15px;
+  height:15px;
+  border:2px solid currentColor;
+  border-right-color:transparent;
+  border-radius:50%;
+  animation:loading-turn 700ms linear infinite;
+}
+.success-mark { position:relative; width:40px; isolation:isolate; }
+.success-mark::before {
+  content:'';
+  position:absolute;
+  inset:-6px;
+  border-radius:50%;
+  background:#b9322010;
+  z-index:-1;
+}
+#confirmation[open] .success-mark::before { animation:success-badge 480ms var(--ease) both; }
+.success-mark::after {
+  content:'';
+  position:absolute;
+  left:18px;
+  top:18px;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  box-shadow:-25px -16px #b93220,26px -13px #b78b36,28px 15px #b93220,-23px 20px #b78b36,4px -30px #b78b36,5px 31px #b93220;
+  opacity:0;
+  pointer-events:none;
+}
+#confirmation[open] .success-mark::after { animation:success-dots 600ms ease-out 160ms both; }
+
+@keyframes menu-reveal {
+  from { opacity:0; transform:translateY(16px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes empty-wave {
+  0% { transform:rotate(-9deg) scale(.9); }
+  55% { transform:rotate(5deg) scale(1.04); }
+  100% { transform:rotate(0) scale(1); }
+}
+@keyframes food-float {
+  0%,100% { transform:translateY(0) rotate(0); }
+  50% { transform:translateY(-7px) rotate(.7deg); }
+}
+@keyframes button-sheen {
+  0% { opacity:0; transform:translateX(-55%); }
+  30% { opacity:1; }
+  100% { opacity:0; transform:translateX(55%); }
+}
+@keyframes loading-turn { to { transform:rotate(360deg); } }
+@keyframes success-badge {
+  from { transform:scale(.5); opacity:0; }
+  to { transform:scale(1); opacity:1; }
+}
+@keyframes success-dots {
+  0% { transform:scale(.3); opacity:0; }
+  35% { opacity:.8; }
+  100% { transform:scale(1.25); opacity:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .product.motion-wait,footer.motion-wait { opacity:1; transform:none; }
+  .product:hover .product-image,.nav-order:hover span { transform:none; }
+}
