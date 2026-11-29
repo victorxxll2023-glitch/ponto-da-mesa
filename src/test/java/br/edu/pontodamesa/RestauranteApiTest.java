@@ -18,13 +18,40 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest(properties = {
     "spring.datasource.url=jdbc:h2:mem:restaurante-test;DB_CLOSE_DELAY=-1",
-    "spring.jpa.hibernate.ddl-auto=create-drop"
+    "spring.jpa.hibernate.ddl-auto=create-drop",
+    "app.cors.allowed-origin=https://victorxxll2023-glitch.github.io"
 })
 @AutoConfigureMockMvc
 class RestauranteApiTest {
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper json;
     @Autowired PedidoRepository pedidos;
+
+    @Test
+    void permitePreflightDoSiteNoGitHub() throws Exception {
+        mvc.perform(options("/api/pedidos")
+            .header("Origin", "https://victorxxll2023-glitch.github.io")
+            .header("Access-Control-Request-Method", "POST")
+            .header("Access-Control-Request-Headers", "Content-Type"))
+            .andExpect(status().isOk())
+            .andExpect(header().string("Access-Control-Allow-Origin", "https://victorxxll2023-glitch.github.io"));
+    }
+
+    @Test
+    void rejeitaOrigemNaoConfigurada() throws Exception {
+        mvc.perform(options("/api/pedidos")
+            .header("Origin", "https://outro-site.example")
+            .header("Access-Control-Request-Method", "POST"))
+            .andExpect(status().isForbidden())
+            .andExpect(header().doesNotExist("Access-Control-Allow-Origin"));
+    }
+
+    @Test
+    void informaStatusSemDadosDoBanco() throws Exception {
+        mvc.perform(get("/api/status"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.status").value("ok"));
+    }
 
     @Test
     void listaCardapioComCodigoNomeEPreco() throws Exception {

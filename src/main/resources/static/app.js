@@ -9,6 +9,7 @@ let toastTimer;
 const addedTimers = new WeakMap();
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const $ = selector => document.querySelector(selector);
+const apiBase = (window.PONTO_API_BASE || '').replace(/\/$/, '');
 
 // Elementos recebem texto, sem interpretar dados da API como HTML.
 function element(tag, className, text) {
@@ -139,7 +140,7 @@ function flyToOrderItem(photo, code) {
 async function loadMenu() {
   $('#products').setAttribute('aria-busy', 'true');
   try {
-    const response = await fetch('/api/cardapio');
+    const response = await fetch(`${apiBase}/api/cardapio`);
     if (!response.ok) throw new Error('Falha ao carregar');
     products = await response.json();
     renderProducts();
@@ -166,7 +167,7 @@ function renderProducts() {
     detail.append(element('span', 'product-code', `Cód. ${product.codigo}`));
     detail.append(element('h3', '', product.nome), element('p', 'description', product.descricao), element('span', 'price', money(product.preco)));
     const photo = element('img', 'product-image');
-    photo.src = `/assets/produtos/${product.codigo}.webp`;
+    photo.src = `./assets/produtos/${product.codigo}.webp`;
     photo.alt = '';
     photo.width = 104;
     photo.height = 104;
@@ -215,7 +216,7 @@ function renderCart(focusCode, focusAction, changedCode) {
     article.dataset.product = code;
     const photo = element('img', 'cart-photo');
     photo.dataset.product = code;
-    photo.src = `/assets/destaques/${code}.webp`;
+    photo.src = `./assets/destaques/${code}.webp`;
     photo.alt = '';
     photo.width = 64;
     photo.height = 64;
@@ -259,7 +260,7 @@ function renderCart(focusCode, focusAction, changedCode) {
   if (!nodes.length) {
     const empty = element('div', 'empty-cart');
     const symbol = element('img', 'empty-symbol');
-    symbol.src = '/logo.svg';
+    symbol.src = './logo.svg';
     symbol.alt = '';
     symbol.width = 56;
     symbol.height = 56;
@@ -295,7 +296,7 @@ async function submitOrder() {
   renderCart();
   document.querySelectorAll('.add-button').forEach(button => { button.disabled = true; });
   try {
-    const response = await fetch('/api/pedidos', {
+    const response = await fetch(`${apiBase}/api/pedidos`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ itens: [...cart].map(([codigoProduto, quantidade]) => ({ codigoProduto, quantidade })) })
@@ -308,7 +309,7 @@ async function submitOrder() {
       const line = element('div', 'receipt-line');
       line.style.setProperty('--receipt-delay', `${280 + index * 45}ms`);
       const photo = element('img', 'receipt-photo');
-      photo.src = `/assets/destaques/${item.codigoProduto}.webp`;
+      photo.src = `./assets/destaques/${item.codigoProduto}.webp`;
       photo.alt = '';
       photo.width = 48;
       photo.height = 48;

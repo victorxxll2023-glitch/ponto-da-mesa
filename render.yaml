@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: ponto-da-mesa-api
+    runtime: docker
+    plan: free
+    region: virginia
+    healthCheckPath: /api/status
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: online
+      - key: FRONTEND_ORIGIN
+        value: https://victorxxll2023-glitch.github.io
+      - key: DB_HOST
+        fromDatabase:
+          name: ponto-da-mesa-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: ponto-da-mesa-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: ponto-da-mesa-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: ponto-da-mesa-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: ponto-da-mesa-db
+          property: password
+
+databases:
+  - name: ponto-da-mesa-db
+    plan: free
+    region: virginia
+    databaseName: pontodamesa
+    user: pontodamesa

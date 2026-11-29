@@ -1,13 +1,13 @@
 /* Identidade de letreiro. Fontes locais: Barlow, SIL Open Font License. */
 @font-face {
   font-family:Barlow;
-  src:url('/assets/barlow-regular.ttf') format('truetype');
+  src:url('./assets/barlow-regular.ttf') format('truetype');
   font-display:swap;
   font-weight:400
 }
 @font-face {
   font-family:BarlowCondensed;
-  src:url('/assets/barlow-condensed-bold.ttf') format('truetype');
+  src:url('./assets/barlow-condensed-bold.ttf') format('truetype');
   font-display:swap;
   font-weight:700
 }

@@ -27,7 +27,7 @@ function iniciarVitrine(cardapio) {
     const media = document.createElement('div');
     media.className = 'hero-media';
     const image = document.createElement('img');
-    image.src = `/assets/destaques/${produto.codigo}.webp`;
+    image.src = `./assets/destaques/${produto.codigo}.webp`;
     image.alt = produto.nome;
     image.width = image.height = 1254;
     image.decoding = 'async';
