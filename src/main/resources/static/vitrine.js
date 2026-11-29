@@ -10,12 +10,17 @@ function iniciarVitrine(cardapio) {
   const progress = vitrine.querySelector('.showcase-progress span');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0;
-  let hovered = false;
-  let focused = false;
   let visible = true;
   let moving = false;
   let progressAnimation;
   let touchX = null;
+  let nextImage;
+
+  function carregarProximaFoto() {
+    nextImage = new Image();
+    nextImage.src = `./assets/destaques/${cardapio[(index + 1) % cardapio.length].codigo}.webp`;
+    nextImage.decode().catch(() => {});
+  }
 
   function criarSlide(position) {
     const produto = cardapio[position];
@@ -43,15 +48,15 @@ function iniciarVitrine(cardapio) {
   }
 
   function programar() {
-    if (reduced.matches || moving) return;
+    if (reduced.matches) return;
     if (!progressAnimation) {
       // A própria barra controla o tempo da troca para os dois ficarem juntos.
       progressAnimation = progress.animate([
         { transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }
-      ], { duration: 4200, easing: 'linear', fill: 'forwards' });
+      ], { duration: 5000, easing: 'linear', fill: 'forwards' });
       progressAnimation.onfinish = () => trocar(1);
     }
-    const playing = !hovered && !focused && visible && !document.hidden && !document.body.classList.contains('site-opening');
+    const playing = visible && !document.hidden && !document.body.classList.contains('site-opening');
     if (playing) progressAnimation.play();
     else progressAnimation.pause();
   }
@@ -80,6 +85,9 @@ function iniciarVitrine(cardapio) {
     viewport.append(next);
     index = nextIndex;
     atualizarControles();
+    // Conta os cinco segundos desde o começo da passagem, sem somar a transição.
+    programar();
+    carregarProximaFoto();
     if (!reduced.matches) {
       const options = { duration: 650, easing: 'cubic-bezier(.22,1,.36,1)' };
       const outgoing = current.animate([
@@ -101,17 +109,9 @@ function iniciarVitrine(cardapio) {
   viewport.replaceChildren(criarSlide(0));
   vitrine.querySelector('.showcase-controls').hidden = false;
   atualizarControles();
+  carregarProximaFoto();
   document.querySelector('#showcase-prev').addEventListener('click', () => trocar(-1, true));
   document.querySelector('#showcase-next').addEventListener('click', () => trocar(1, true));
-  vitrine.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') { hovered = true; programar(); }
-  });
-  vitrine.addEventListener('pointerleave', () => { hovered = false; programar(); });
-  vitrine.addEventListener('focusin', () => { focused = true; programar(); });
-  vitrine.addEventListener('focusout', event => {
-    focused = vitrine.contains(event.relatedTarget);
-    programar();
-  });
   vitrine.addEventListener('keydown', event => {
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault();

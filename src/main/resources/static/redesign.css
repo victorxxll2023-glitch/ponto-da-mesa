@@ -1230,10 +1230,9 @@ footer.motion-revealed { animation:menu-reveal 420ms var(--ease) both; }
 @media(hover:hover) and (pointer:fine) {
   .product:hover { background-color:#b9322006; }
   .product:hover .product-image { transform:translateY(-4px) rotate(-2deg) scale(1.035); box-shadow:0 8px 15px #29251f18; }
-  .hero-media:hover img { animation-play-state:paused; }
 }
 @media(prefers-reduced-motion:no-preference) {
-  .hero-media img { animation:food-float 5800ms ease-in-out infinite; }
+  .hero-media img { animation:food-float 3600ms ease-in-out infinite; }
 }
 
 .checkout { position:relative; overflow:hidden; isolation:isolate; }
@@ -1291,7 +1290,7 @@ footer.motion-revealed { animation:menu-reveal 420ms var(--ease) both; }
 }
 @keyframes food-float {
   0%,100% { transform:translateY(0) rotate(0); }
-  50% { transform:translateY(-7px) rotate(.7deg); }
+  50% { transform:translateY(-14px); }
 }
 @keyframes button-sheen {
   0% { opacity:0; transform:translateX(-55%); }
