@@ -7,13 +7,14 @@ function iniciarVitrine(cardapio) {
   vitrine.dataset.ready = 'true';
   const viewport = vitrine.querySelector('.showcase-viewport');
   const counter = vitrine.querySelector('.showcase-counter');
+  const progress = vitrine.querySelector('.showcase-progress span');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0;
   let hovered = false;
   let focused = false;
   let visible = true;
   let moving = false;
-  let timer;
+  let progressAnimation;
   let touchX = null;
 
   function criarSlide(position) {
@@ -42,10 +43,17 @@ function iniciarVitrine(cardapio) {
   }
 
   function programar() {
-    clearTimeout(timer);
-    if (!reduced.matches && !hovered && !focused && visible && !document.hidden && !moving && !document.body.classList.contains('site-opening')) {
-      timer = setTimeout(() => trocar(1), 4200);
+    if (reduced.matches || moving) return;
+    if (!progressAnimation) {
+      // A própria barra controla o tempo da troca para os dois ficarem juntos.
+      progressAnimation = progress.animate([
+        { transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }
+      ], { duration: 4200, easing: 'linear', fill: 'forwards' });
+      progressAnimation.onfinish = () => trocar(1);
     }
+    const playing = !hovered && !focused && visible && !document.hidden && !document.body.classList.contains('site-opening');
+    if (playing) progressAnimation.play();
+    else progressAnimation.pause();
   }
 
   function atualizarControles() {
@@ -54,7 +62,8 @@ function iniciarVitrine(cardapio) {
 
   async function trocar(direction, manual = false) {
     if (moving) return;
-    clearTimeout(timer);
+    if (progressAnimation) progressAnimation.cancel();
+    progressAnimation = null;
     moving = true;
     const nextIndex = (index + direction + cardapio.length) % cardapio.length;
     const next = criarSlide(nextIndex);
@@ -120,6 +129,8 @@ function iniciarVitrine(cardapio) {
   document.addEventListener('visibilitychange', programar);
   document.addEventListener('site:ready', programar);
   reduced.addEventListener('change', () => {
+    if (progressAnimation) progressAnimation.cancel();
+    progressAnimation = null;
     if (reduced.matches) {
       viewport.getAnimations({ subtree: true }).forEach(animation => animation.finish());
     }

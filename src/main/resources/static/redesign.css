@@ -331,6 +331,7 @@ h2 {
   font-variant-numeric:tabular-nums
 }
 .add-button {
+  min-inline-size:112px;
   align-self:center;
   border:1px solid var(--line);
   padding:9px 13px;
@@ -344,6 +345,11 @@ h2 {
   background:var(--red);
   color:white;
   border-color:var(--red)
+}
+.add-button.is-added {
+  background:var(--red);
+  border-color:var(--red);
+  color:white;
 }
 .add-button:active,.checkout:active {
   transform:scale(.98)
@@ -412,6 +418,14 @@ h2 {
   column-gap:12px;
   padding:18px 0;
   border-top:1px solid #cfc5b5
+}
+.cart-quantity { display:inline-block; }
+.leaving-item {
+  background:#f0eadd;
+  pointer-events:none;
+  overflow:hidden;
+  margin:0;
+  z-index:9;
 }
 .cart-photo {
   grid-column:1;
@@ -596,6 +610,25 @@ dialog::backdrop {
   font-size:30px;
   color:var(--red);
   margin-bottom:16px
+}
+.success-mark svg { display:block; width:40px; height:40px; }
+.success-check { stroke-dasharray:1; stroke-dashoffset:0; }
+#confirmation[open] .success-check {
+  animation:draw-check .32s ease-out .12s both;
+}
+#confirmation[open] .receipt-line {
+  animation:receipt-reveal .26s var(--ease) var(--receipt-delay,280ms) both;
+}
+#confirmation[open] .receipt-total {
+  animation:receipt-reveal .28s var(--ease) .55s both;
+}
+@keyframes draw-check {
+  from { stroke-dashoffset:1; }
+  to { stroke-dashoffset:0; }
+}
+@keyframes receipt-reveal {
+  from { opacity:0; transform:translateY(6px); }
+  to { opacity:1; transform:translateY(0); }
 }
 dialog h2 {
   font-size:40px
@@ -810,6 +843,7 @@ dialog h2 {
   }
   .add-button {
     grid-column:auto;
+    min-inline-size:44px;
     align-self:end;
     font-size:0;
     width:44px;
@@ -819,6 +853,7 @@ dialog h2 {
     content:'+';
     font-size:25px
   }
+  .add-button.is-added:after { content:'✓'; font-size:22px; }
   .price {
     font-size:16px
   }
@@ -992,8 +1027,25 @@ dialog h2 {
 .showcase-controls {
   display:flex;
   align-items:center;
-  justify-content:space-between;
+  gap:14px;
   padding:0 26px;
+}
+.showcase-progress {
+  width:110px;
+  height:2px;
+  overflow:hidden;
+  background:var(--line);
+}
+.showcase-progress span {
+  display:block;
+  height:100%;
+  background:var(--red);
+  opacity:.65;
+  transform:scaleX(0);
+  transform-origin:left;
+}
+@media(prefers-reduced-motion:reduce) {
+  .showcase-progress { display:none; }
 }
 .showcase-controls[hidden] { display:none; }
 .showcase-counter {

@@ -6,6 +6,8 @@ let products = [];
 let activeCategory = 'Todos';
 let submitting = false;
 let toastTimer;
+const addedTimers = new WeakMap();
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const $ = selector => document.querySelector(selector);
 
 // Elementos recebem texto, sem interpretar dados da API como HTML.
@@ -21,6 +23,67 @@ function notify(message) {
   $('#toast').classList.add('visible');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => $('#toast').classList.remove('visible'), 2200);
+}
+
+function showAdded(button) {
+  clearTimeout(addedTimers.get(button));
+  button.textContent = 'Adicionado ✓';
+  button.classList.add('is-added');
+  addedTimers.set(button, setTimeout(() => {
+    button.textContent = 'Adicionar +';
+    button.classList.remove('is-added');
+    addedTimers.delete(button);
+  }, 900));
+}
+
+// Destaca só o produto alterado e os valores que acabaram de mudar.
+function highlightOrder(code, totalChanged) {
+  if (reducedMotion.matches) return;
+  const row = $('#cart').querySelector(`.cart-item[data-product="${code}"]`);
+  if (row) {
+    row.animate([{ backgroundColor: '#b932201a' }, { backgroundColor: 'transparent' }], { duration: 400, easing: 'ease-out' });
+    row.querySelector('.cart-quantity').animate([
+      { opacity: .4, transform: 'translateY(4px)' },
+      { opacity: 1, transform: 'translateY(0)' }
+    ], { duration: 220, easing: 'ease-out' });
+  }
+  if (totalChanged) {
+    for (const total of [$('#total'), $('#mobile-total')]) {
+      total.getAnimations().forEach(animation => animation.cancel());
+      total.animate([{ color: '#b93220', opacity: .5 }, { opacity: 1 }], { duration: 350, easing: 'ease-out' });
+    }
+  }
+}
+
+// O estado do pedido muda na hora; a saída visual não bloqueia outros cliques.
+function animateRemoval(removed, oldPositions, oldBottom) {
+  if (reducedMotion.matches || !removed.length) return;
+  for (const { row, rect } of removed) {
+    row.classList.add('leaving-item');
+    row.inert = true;
+    row.setAttribute('aria-hidden', 'true');
+    Object.assign(row.style, {
+      position: 'fixed', left: `${rect.left}px`, top: `${rect.top}px`,
+      width: `${rect.width}px`, height: `${rect.height}px`
+    });
+    document.body.append(row);
+    const exit = row.animate([
+      { opacity: 1, transform: 'translateX(0)' },
+      { opacity: 0, transform: 'translateX(12px)' }
+    ], { duration: 180, easing: 'ease-out', fill: 'forwards' });
+    exit.finished.catch(() => {}).finally(() => row.remove());
+  }
+  const remaining = [...$('#cart').querySelectorAll('.cart-item')];
+  for (const row of [...remaining, $('.order-bottom')]) {
+    const oldTop = row.classList.contains('order-bottom') ? oldBottom : oldPositions.get(row.dataset.product);
+    if (oldTop === undefined) continue;
+    const distance = oldTop - row.getBoundingClientRect().top;
+    if (!distance) continue;
+    row.getAnimations().forEach(animation => animation.cancel());
+    row.animate([{ transform: `translateY(${distance}px)` }, { transform: 'translateY(0)' }], {
+      duration: 220, easing: 'cubic-bezier(.22,1,.36,1)'
+    });
+  }
 }
 
 // A cópia voa até a miniatura do mesmo produto no resumo do pedido.
@@ -118,7 +181,8 @@ function renderProducts() {
       if (quantity >= 99) return notify('O limite é de 99 unidades por produto.');
       cart.set(product.codigo, quantity + 1);
       $('#order-error').textContent = '';
-      renderCart();
+      renderCart(undefined, undefined, product.codigo);
+      showAdded(add);
       if (event.detail > 0) flyToOrderItem(photo, product.codigo);
       notify(`${product.nome} adicionado ao pedido.`);
     });
@@ -128,7 +192,13 @@ function renderProducts() {
   $('#products').replaceChildren(...(nodes.length ? nodes : [element('p', 'loading', 'Nenhum produto nesta categoria.')]));
 }
 
-function renderCart(focusCode, focusAction) {
+function renderCart(focusCode, focusAction, changedCode) {
+  const oldRows = [...$('#cart').querySelectorAll('.cart-item')];
+  const oldPositions = new Map(oldRows.map(row => [row.dataset.product, row.getBoundingClientRect().top]));
+  const removed = oldRows.filter(row => !cart.has(Number(row.dataset.product)))
+    .map(row => ({ row, rect: row.getBoundingClientRect() }));
+  const oldBottom = $('.order-bottom').getBoundingClientRect().top;
+  const oldTotal = $('#total').textContent;
   let units = 0;
   // Soma em centavos para evitar imprecisões no resumo apresentado no navegador.
   let totalCents = 0;
@@ -140,6 +210,7 @@ function renderCart(focusCode, focusAction) {
     const cents = Math.round(Number(product.preco) * 100) * quantity;
     totalCents += cents;
     const article = element('article', 'cart-item');
+    article.dataset.product = code;
     const photo = element('img', 'cart-photo');
     photo.dataset.product = code;
     photo.src = `/assets/destaques/${code}.webp`;
@@ -158,15 +229,15 @@ function renderCart(focusCode, focusAction) {
     minus.disabled = submitting || quantity === 1;
     minus.dataset.cartCode = code;
     minus.dataset.action = 'minus';
-    minus.addEventListener('click', () => { cart.set(code, quantity - 1); renderCart(code, 'minus'); });
-    const value = element('span', '', quantity);
+    minus.addEventListener('click', () => { cart.set(code, quantity - 1); renderCart(code, 'minus', code); });
+    const value = element('span', 'cart-quantity', quantity);
     value.setAttribute('aria-live', 'polite');
     const plus = element('button', '', '+');
     plus.setAttribute('aria-label', `Aumentar ${product.nome}`);
     plus.disabled = submitting || quantity === 99;
     plus.dataset.cartCode = code;
     plus.dataset.action = 'plus';
-    plus.addEventListener('click', () => { cart.set(code, quantity + 1); renderCart(code, 'plus'); });
+    plus.addEventListener('click', () => { cart.set(code, quantity + 1); renderCart(code, 'plus', code); });
     stepper.append(minus, value, plus);
     const remove = element('button', 'remove-button', 'Remover');
     remove.setAttribute('aria-label', `Remover ${product.nome}`);
@@ -175,7 +246,7 @@ function renderCart(focusCode, focusAction) {
       const codes = [...cart.keys()];
       const nextCode = codes.find(c => c !== code);
       cart.delete(code);
-      renderCart(nextCode, 'plus');
+      renderCart(nextCode, 'plus', code);
       if (!cart.size) document.querySelector('.add-button')?.focus();
       notify(`${product.nome} removido.`);
     });
@@ -199,6 +270,11 @@ function renderCart(focusCode, focusAction) {
   $('#item-count').setAttribute('aria-label', `${units} unidades no pedido`);
   $('#total').textContent = money(totalCents / 100);
   $('#mobile-total').textContent = money(totalCents / 100);
+  // Não anima o esvaziamento que acontece atrás da confirmação do pedido.
+  if (!$('#confirmation').open) {
+    animateRemoval(removed, oldPositions, oldBottom);
+    if (changedCode !== undefined) highlightOrder(changedCode, oldTotal !== $('#total').textContent);
+  }
   $('#checkout').disabled = !cart.size || submitting;
   $('#checkout').textContent = submitting ? 'Registrando pedido…' : 'Confirmar pedido ↗';
   if (focusCode !== undefined) {
@@ -224,8 +300,9 @@ async function submitOrder() {
     if (!response.ok) throw new Error(result.mensagem || 'Não foi possível registrar o pedido.');
     const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' }).format(new Date(result.criadoEm));
     $('#receipt-number').textContent = `Pedido #${String(result.id).padStart(4, '0')} · ${date}`;
-    $('#receipt-items').replaceChildren(...result.itens.map(item => {
+    $('#receipt-items').replaceChildren(...result.itens.map((item, index) => {
       const line = element('div', 'receipt-line');
+      line.style.setProperty('--receipt-delay', `${280 + index * 45}ms`);
       const photo = element('img', 'receipt-photo');
       photo.src = `/assets/destaques/${item.codigoProduto}.webp`;
       photo.alt = '';

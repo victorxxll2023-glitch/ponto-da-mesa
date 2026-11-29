@@ -27,6 +27,15 @@ Fluxo verificado no Microsoft Edge automatizado:
 
 Não foram identificados erros de JavaScript no fluxo desktop. As imagens de demonstração ficam em `docs/imagens/`.
 
+## Detalhes de interação
+
+- O botão mostra “Adicionado ✓” por um instante e volta a “Adicionar +”. No celular, o botão compacto mostra um ✓.
+- A quantidade alterada e o total recebem um destaque breve, sem animar os demais itens.
+- Ao remover um produto, ele sai suavemente e os itens seguintes ocupam o espaço. Adicionar novamente durante a saída manteve o pedido correto; os elementos temporários foram removidos depois da animação.
+- A confirmação desenha o ✓ e mostra as linhas do recibo e o total em sequência. O pedido de dois burgers e uma limonada foi confirmado por R$ 66,80 no computador e na tela pequena, com as fotos dos dois produtos.
+- A barra de tempo acompanha a troca automática do carrossel. Foram conferidas a troca manual e a pausa ao passar o mouse sobre a imagem.
+- Na tela pequena, a largura do conteúdo e a largura disponível ficaram iguais em 387 pixels, sem rolagem lateral da página. Não apareceram erros de JavaScript no fluxo verificado.
+
 ## Persistência e execução
 
 Um pedido de R$ 66,80 foi criado pela interface. A aplicação foi encerrada e iniciada novamente, e o mesmo pedido foi consultado com o valor preservado no banco H2 em arquivo.

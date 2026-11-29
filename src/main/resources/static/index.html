@@ -7,10 +7,10 @@
   <title>Ponto da Mesa · Faça seu pedido</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/barlow-condensed-bold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/redesign.css">
+  <link rel="stylesheet" href="/redesign.css?v=20261129">
   <script src="/abertura.js" defer></script>
-  <script src="/vitrine.js" defer></script>
-  <script src="/app.js" defer></script>
+  <script src="/vitrine.js?v=20261129" defer></script>
+  <script src="/app.js?v=20261129" defer></script>
 </head>
 <body>
   <dialog id="brand-intro" aria-label="Abertura do Ponto da Mesa">
@@ -36,7 +36,7 @@
       <div class="welcome-copy"><h1 id="welcome-title"><span class="text-mask"><span>NA CHAPA.</span></span><span class="text-mask"><span>NA MESA.</span></span></h1><p>Escolha o lanche, junte uma porção<br>e monte seu pedido do seu jeito.</p><a class="hero-link button-pan" href="#cardapio"><span>Escolher meu pedido</span><span aria-hidden="true">↗</span></a></div>
       <section class="hero-photo hero-showcase" aria-label="Destaques do cardápio" aria-roledescription="carrossel">
         <div class="showcase-viewport"><figure class="hero-slide"><div class="hero-media"><img src="/assets/destaques/101.webp" width="1254" height="1254" fetchpriority="high" alt="Burger da casa com carne, queijo derretido e alface"></div><figcaption><span>Burger da casa</span><strong>R$ 28,90</strong></figcaption></figure></div>
-        <div class="showcase-controls" hidden><span class="showcase-counter" aria-hidden="true">1 / 9</span><div class="showcase-buttons"><button id="showcase-prev" aria-label="Ver produto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button id="showcase-next" aria-label="Ver próximo produto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div></div>
+        <div class="showcase-controls" hidden><span class="showcase-counter" aria-hidden="true">1 / 9</span><div class="showcase-progress" aria-hidden="true"><span></span></div><div class="showcase-buttons"><button id="showcase-prev" aria-label="Ver produto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button id="showcase-next" aria-label="Ver próximo produto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div></div>
         <p class="showcase-note">Imagens ilustrativas</p><p class="visually-hidden" id="showcase-status" role="status" aria-live="polite"></p>
       </section>
     </section>
@@ -66,7 +66,7 @@
   <a class="mobile-cart" href="#pedido"><span><svg class="bag-icon mobile-bag" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>Ver meu pedido</span><strong id="mobile-total">R$ 0,00</strong></a>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <dialog id="confirmation" aria-labelledby="confirmation-title">
-    <div class="success-mark" aria-hidden="true">✓</div><h2 id="confirmation-title">Pedido confirmado!</h2><p id="receipt-number" class="receipt-number"></p><div id="receipt-items" class="receipt-items"></div><div class="total-row receipt-total"><span>Total do pedido</span><strong id="receipt-total"></strong></div><p class="payment-note">Seu pedido foi registrado. Faça o pagamento no balcão.</p><button id="new-order" class="checkout">Fazer novo pedido <span aria-hidden="true">↗</span></button>
+    <div class="success-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="success-check" pathLength="1" d="m8 21 8 8L32 11"/></svg></div><h2 id="confirmation-title">Pedido confirmado!</h2><p id="receipt-number" class="receipt-number"></p><div id="receipt-items" class="receipt-items"></div><div class="total-row receipt-total"><span>Total do pedido</span><strong id="receipt-total"></strong></div><p class="payment-note">Seu pedido foi registrado. Faça o pagamento no balcão.</p><button id="new-order" class="checkout">Fazer novo pedido <span aria-hidden="true">↗</span></button>
   </dialog>
 </body>
 </html>
