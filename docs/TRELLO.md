@@ -1,30 +1,29 @@
-# Organização sugerida do Trello
+# Quadro do projeto no Trello
 
-Nome do quadro: **Ponto da Mesa — Projeto de Lógica**.
+[Ponto da Mesa — Projeto de Lógica](https://trello.com/b/4c9NwA7P/ponto-da-mesa-projeto-de-logica)
 
-Responsável por todas as atividades: **Victor Hugo Justino da Silva**. Professor: **Renato Freire Correia**. O projeto é individual.
+Responsável por todas as atividades: **Victor Hugo Justino da Silva** (conta `victorhugojustino1`). Professor: **Renato Freire Correia**. O projeto é individual.
 
-Crie as listas **A fazer**, **Em andamento**, **Em revisão** e **Concluído**. Os cartões abaixo são um modelo para copiar. Só marque uma tarefa como concluída depois de conferir a entrega correspondente.
+O quadro tem as listas **A fazer**, **Em andamento**, **Em revisão** e **Concluído**. Cada cartão tem uma descrição e está atribuído ao aluno. A leitura é pública e a edição fica restrita aos membros.
 
-| Cartão | Checklist de aceite |
-|---|---|
-| Definir o escopo | Escolher projeto 5; registrar objetivo e funcionalidades |
-| Registrar as responsabilidades | Atribuir os cartões a Victor Hugo Justino da Silva |
-| Preparar Java | Conferir JDK 21; executar aplicação local |
-| Montar o cardápio | Mostrar código, nome, preço e categoria |
-| Montar o pedido | Adicionar; aumentar; diminuir; remover |
-| Implementar regras no Java | Validar código e quantidade; calcular subtotais e total |
-| Salvar pedidos | Registrar no H2; consultar por número; manter após reiniciar |
-| Testar o sistema | Executar testes; demonstrar pedido de R$ 66,80; verificar tela menor |
-| Revisar o Word | Conferir identificação, algoritmo e fluxograma |
-| Organizar o GitHub | Criar repositório; enviar código; conferir README e .gitignore |
-| Preparar apresentação | Ensaiar a explicação do código e a demonstração; testar na máquina da entrega |
-| Entregar | Conferir arquivos e links exigidos pelo professor |
+## Tarefas registradas
 
-## Prazo
+| Tarefa | Situação | O que foi feito ou falta fazer |
+|---|---|---|
+| Definir o escopo | Concluído | Projeto 5 da aula: pedidos para restaurante pelo site e pelo terminal |
+| Registrar as responsabilidades | Concluído | Projeto individual, com todas as atividades atribuídas a Victor |
+| Preparar Java | Concluído | Java 21, Maven Wrapper e arquivos de execução |
+| Montar o cardápio | Concluído | Nove produtos com código, nome, preço, categoria e fotos |
+| Montar o pedido | Concluído | Adicionar, alterar, remover, mostrar fotos e calcular o total |
+| Implementar regras no Java | Concluído | Conferir produtos e quantidades; calcular com BigDecimal |
+| Salvar pedidos | Concluído | Registrar e consultar pedidos no banco H2 |
+| Testar o sistema | Concluído | 17 testes do backend e verificações do site e do terminal |
+| Revisar o Word | Concluído | Identificação, objetivo, algoritmo, cálculo, fluxograma e testes |
+| Organizar o GitHub | Concluído | Código, imagens e documentação publicados no repositório público |
+| Testar no computador da apresentação | A fazer | Executar o site e o terminal no computador que será usado na aula |
+| Preparar apresentação | A fazer | Ensaiar a explicação do código e a demonstração do pedido de R$ 66,80 |
+| Entregar o trabalho | A fazer | Conferir o formato e o horário; enviar o Word e os links exigidos |
 
-- Sábado 28/11/2026: implementação e primeira execução.
-- Domingo 29/11/2026: revisão, documentação, quadro, repositório e ensaio.
-- Segunda 30/11/2026: conferência e entrega no horário definido pelo professor.
+As listas mostram a situação atual do projeto. A apresentação, o teste em outro computador e a entrega só devem ser marcados como concluídos depois de realizados.
 
-As datas organizam o planejamento; não são um histórico de atividades já realizadas pelo grupo. O quadro ainda precisa ser criado na conta do aluno.
+Código: https://github.com/victorxxll2023-glitch/ponto-da-mesa.

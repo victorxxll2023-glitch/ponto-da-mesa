@@ -43,8 +43,14 @@ Repositório público: https://github.com/victorxxll2023-glitch/ponto-da-mesa.
 
 ## Conferências que dependem do aluno
 
-- Criar o quadro na conta do Trello e atribuir os cartões.
 - Executar o projeto na máquina que será usada na apresentação.
+- Ensaiar a explicação e a demonstração.
 - Conferir o horário e o formato final de entrega com o professor.
 
 Essas atividades externas não foram marcadas como realizadas. O sistema não inclui login, processamento de pagamento, entrega ou controle da cozinha.
+
+## Trello
+
+Quadro criado e conferido: https://trello.com/b/4c9NwA7P/ponto-da-mesa-projeto-de-logica.
+
+As quatro listas estão na ordem A fazer, Em andamento, Em revisão e Concluído. Os 13 cartões têm descrição e estão atribuídos à conta victorhugojustino1, de Victor Hugo Justino da Silva. Dez estão concluídos e três permanecem pendentes. O quadro permite leitura pública pelo link; a edição fica restrita aos membros.

@@ -91,10 +91,16 @@ Resultado esperado: dois burgers de R$ 28,90 e uma limonada de R$ 9,00, totaliza
 
 - `docs/Documentacao-do-projeto.docx`: documentação editável no Word.
 - `docs/GUIA-DE-ESTUDO.md`: explicação do código e roteiro da apresentação.
-- `docs/TRELLO.md`: cartões para organizar o quadro do grupo.
+- `docs/TRELLO.md`: link do quadro e situação das tarefas do projeto.
 - `docs/VERIFICACAO.md`: resultado da validação desta versão.
 
 Antes de entregar, confira os dados de identificação no Word, revise os requisitos com o professor e ensaie a demonstração.
+
+## Trello
+
+Quadro público: [Ponto da Mesa — Projeto de Lógica](https://trello.com/b/4c9NwA7P/ponto-da-mesa-projeto-de-logica).
+
+O quadro tem as listas A fazer, Em andamento, Em revisão e Concluído. Os 13 cartões estão atribuídos a Victor Hugo Justino da Silva. São 10 tarefas concluídas e 3 pendentes: testar no computador da apresentação, preparar a apresentação e entregar o trabalho.
 
 ## GitHub
 
