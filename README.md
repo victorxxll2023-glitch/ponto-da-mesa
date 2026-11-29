@@ -6,7 +6,7 @@ O cliente pode ver o cardápio, adicionar produtos, mudar as quantidades e confi
 
 ## Tecnologias
 
-Java 21, Spring Boot, H2, HTML, CSS e JavaScript.
+Java 21, Spring Boot, H2 na execução local, PostgreSQL na versão online, HTML, CSS e JavaScript.
 
 ## Como executar
 
@@ -21,9 +21,11 @@ Para encerrar, pressione `Ctrl+C`.
 
 ## Acessar o site
 
-Depois de iniciar o programa, abra [http://localhost:8080](http://localhost:8080) no mesmo computador.
+[Abrir o Ponto da Mesa online](https://victorxxll2023-glitch.github.io/ponto-da-mesa/).
 
-O site ainda não está hospedado na internet. O GitHub guarda o código do projeto. Para acessar pelo celular ou por outro computador, é preciso hospedar o site junto com o backend Java.
+O visual fica no GitHub Pages e os pedidos são calculados e salvos pelo Java no Render. A primeira abertura pode demorar cerca de um minuto se o servidor estiver sem uso.
+
+Para usar no computador, inicie o programa e abra [http://localhost:8080](http://localhost:8080).
 
 ## Testes
 

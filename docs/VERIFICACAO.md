@@ -4,7 +4,7 @@ Data: 28/11/2026. Ambiente: Windows 11 e Java 21.
 
 ## Backend
 
-O comando `mvn -B -ntp package` concluiu com sucesso. Foram executados **17 testes**, sem falhas, erros ou testes ignorados. O arquivo `src/test/java/br/edu/pontodamesa/RestauranteApiTest.java` contém os cenários.
+O comando `mvn -B -ntp package` concluiu com sucesso. Foram executados **20 testes**, sem falhas, erros ou testes ignorados. O arquivo `src/test/java/br/edu/pontodamesa/RestauranteApiTest.java` contém os cenários. Os três testes adicionais verificam a origem permitida do Pages, a rejeição de outra origem e o endpoint de status.
 
 Foram verificados: cardápio com nove produtos; cálculo de R$ 66,80; consulta do pedido salvo; rejeição de quantidades zero, negativas, acima do limite, fracionárias, nulas e textuais; pedido sem itens válidos; produto inexistente sem gravação parcial; soma de códigos repetidos; limite após agrupamento; consulta de pedido inexistente; entrega do HTML.
 
