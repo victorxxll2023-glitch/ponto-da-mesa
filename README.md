@@ -19,6 +19,12 @@ Na pasta do projeto:
 
 Para encerrar, pressione `Ctrl+C`.
 
+## Acessar o site
+
+Depois de iniciar o programa, abra [http://localhost:8080](http://localhost:8080) no mesmo computador.
+
+O site ainda não está hospedado na internet. O GitHub guarda o código do projeto. Para acessar pelo celular ou por outro computador, é preciso hospedar o site junto com o backend Java.
+
 ## Testes
 
 Para rodar os testes:
