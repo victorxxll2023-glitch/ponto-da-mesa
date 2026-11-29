@@ -33,7 +33,7 @@ Não foram identificados erros de JavaScript no fluxo desktop. As imagens de dem
 - A quantidade alterada e o total recebem um destaque breve, sem animar os demais itens.
 - Ao remover um produto, ele sai suavemente e os itens seguintes ocupam o espaço. Adicionar novamente durante a saída manteve o pedido correto; os elementos temporários foram removidos depois da animação.
 - A confirmação desenha o ✓ e mostra as linhas do recibo e o total em sequência. O pedido de dois burgers e uma limonada foi confirmado por R$ 66,80 no computador e na tela pequena, com as fotos dos dois produtos.
-- A barra de tempo acompanha a troca automática do carrossel. Foram conferidas a troca manual e a pausa ao passar o mouse sobre a imagem.
+- A barra de tempo marca cinco segundos entre as trocas do carrossel. A troca continua com o mouse sobre a imagem e com o foco nas setas. As fotos flutuam verticalmente em um ciclo de 3,6 segundos, com deslocamento de 14 pixels. A próxima foto é carregada antecipadamente. O funcionamento foi conferido no Pages, sem erros de JavaScript.
 - Na tela pequena, a largura do conteúdo e a largura disponível ficaram iguais em 387 pixels, sem rolagem lateral da página. Não apareceram erros de JavaScript no fluxo verificado.
 
 ## Animações do cardápio
